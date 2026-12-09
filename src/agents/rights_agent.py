@@ -118,10 +118,10 @@ def answer(question, k=5, jurisdiction='England'):
 
     context = "\n\n---\n\n".join(
         f"Section {h['section']}: {h['heading']}\n"
-        f"Status: {'IN FORCE' if h['in_force'] else 'ENACTED BUT NOT YET COMMENCED'}\n"
-        f"{' (partial commencement)' if h['partial'] else ''}\n"
+        f"Status: {'IN FORCE' if h['in_force'] else 'ENACTED BUT NOT YET COMMENCED'}"
+        f"{' - PARTIAL COMMENCEMENT, some parts may not yet apply' if h['partial'] else ''}\n"
         f"Commencement: {h['commencement'][:200]}\n\n"
-        f"{h['text'][:3000]}"
+        f"{h['text'][:1500]}"
         for h in hits
     )
 
@@ -130,7 +130,8 @@ for a tenant in England.
 
 Answer ONLY from the provisions below. Do not use any other knowledge.
 If a provision is marked as NOT YET COMMENCED, you must say so explicitly.
-Do not speculate about when it might come into force.
+If a provision has partial commencement, state that some parts may not yet apply.
+Do not speculate about specific commencement dates.
 Cite the section number for every statement you make.
 If the provisions do not answer the question, say so.
 

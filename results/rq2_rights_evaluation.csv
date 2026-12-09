@@ -1,15 +1,221 @@
 id,theme,phrasing,answerable,expected_section,commencement,abstained,retrieved,expected_retrieved,cites_expected,mentions_commencement,answer,latency_s,prompt_tokens,output_tokens
-Q01,tenancy_structure,plain,True,1,partial,False,"1,31,7,147,6",True,True,True,"According to Section 31 of the Renters' Rights Act 2025, which is in force (Section 31: Long tenancies and financial services products), a fixed-term tenancy of more than 21 years is not permitted (Section 31(1)(a)). However, it does not specifically prohibit a fixed-term tenancy of 12 months.
+Q01,tenancy_structure,plain,True,1.0,partial,False,"1,31,7,147,6",True,False,True,"According to Section 31 of the Renters' Rights Act 2025, which is in force (Status: IN FORCE), a fixed-term tenancy of more than 21 years is not allowed (Section 31(1)(a)). However, a fixed-term tenancy of 21 years or less, but more than 7 years, is allowed, but only for tenancies entered into before the day on which the Renters' Rights Act 2025 was passed, or during the period of two months beginning with that day, or after the end of that period under a contract entered into before the end of that period (Section 31(2)).
 
-But, Section 147, which is enacted but not yet commenced, states that a fixed-term assured tenancy and a statutory periodic tenancy are to be treated as a single assured tenancy (Section 147(1)). This section is not yet in force, so I must say that I do not know the answer to this question.
+Therefore, your landlord cannot give you a fixed-term tenancy of twelve months, as it is more than 7 years but less than 21 years.",156.7,2462,167
+Q02,tenancy_structure,statutory,True,2.0,partial,False,"2,26,30,31,147",True,True,True,"According to Section 2 of the Renters' Rights Act 2025, assured shorthold tenancies are abolished. Specifically, subsection (b) states that Chapter 2 of Part 1 of the Housing Act 1988 (which deals with assured shorthold tenancies) is omitted.
 
-However, Section 1 of the Renters' Rights Act 2025, which is in force (Section 1: Assured tenancies to be periodic with rent period not exceeding a month), states that terms of an assured tenancy which provide for the rent periods are of no effect unless each rent period is a period of 28 days or shorter, or a month (Section 1(2)(a)). This suggests that a fixed-term tenancy of 12 months may not be permitted, as it does not meet the criteria for a valid rent period.
+However, I must note that this provision is marked as IN FORCE - PARTIAL COMMENCEMENT, which means that some parts may not yet apply. The commencement date for this provision is 1.5.2026 for specified purposes, as stated in I4 S. 2.",134.2,2251,120
+Q03,possession,statutory,True,5.0,partial,False,"5,13,3,90,106",True,True,True,"According to Section 5: Form of notice of proceedings for possession, the Act changes the form of a possession notice by allowing regulations to provide for the form to be published by the Secretary of State, and to provide that the form to be used is the version that has effect at the time the requirement applies (Section 5(7)(a) and (b)).
 
-Therefore, I would say that it is unlikely that your landlord can give you a fixed-term tenancy of 12 months, but I must emphasize that Section 147 is not yet in force, and the answer may change once it comes into effect.",266.7,3881,306
-Q02,tenancy_structure,statutory,True,2,partial,False,"2,26,30,31,147",True,True,False,"According to Section 2 of the Renters' Rights Act 2025, assured shorthold tenancies are abolished. 
+However, it's worth noting that this provision is NOT YET COMMENCED, as it was not in force at Royal Assent (I9) and only came into force on 1.5.2026 for specified purposes (I10).",125.1,2096,126
+Q04,possession,statutory,True,4.0,partial,False,"4,105,98,33,120",True,True,True,"According to Section 4 of the Renters' Rights Act 2025, where possession is sought for anti-social behaviour against a tenant in an HMO, the court must have particular regard to the effect on other occupiers who share with that person accommodation or facilities within the HMO (subsection (3)).
 
-Section 2 states: ""In the 1988 Act—
-(a) omit section 6A (demotion to assured shorthold tenancy because of anti-social behaviour);
-(b) omit Chapter 2 of Part 1 (assured shorthold tenancies).""
+This provision is marked as IN FORCE - PARTIAL COMMENCEMENT, which means that some parts may not yet apply. However, the specific provision in question (subsection (3)) is in force at 1.5.2026 for specified purposes (I8 S. 4 in force at 1.5.2026 for specified purposes by S.I. 2026/421, reg. 2(a)).",161.7,2488,150
+Q05,rent_increases,plain,True,6.0,partial,False,"8,11,1,7,103",False,False,True,"According to Section 7: Challenging amount or increase of rent, a tenant under an assured tenancy (other than a relevant low-cost tenancy) may make an application to the appropriate tribunal for the purpose of challenging the rent payable under the tenancy (subsection (A1)). However, no application may be made if the rent payable under the tenancy is pursuant to a previous determination under this section, or if more than six months have elapsed since the beginning of the tenancy (subsection (A2)).
 
-This means that assured shorthold tenancies are no longer a type of tenancy that can be created.",213.6,3369,106
+Therefore, it appears that a tenant may challenge a rent increase, but only if the increase is not pursuant to a previous determination and if the application is made within six months of the beginning of the tenancy.
+
+However, I must note that Section 7 is NOT YET COMMENCED, as it is only in force for specified purposes from 1.5.2026 (see Commencement: I14 S. 7 in force at 1.5.2026 for specified purposes by S.I. 2026/421, reg. 2(a) (with regs. 4, 8)).",175.3,2495,232
+Q06,rent_increases,statutory,True,7.0,partial,False,"7,1,6,9,8",True,True,False,"According to Section 7: Challenging amount or increase of rent, a tenant under an assured tenancy other than a relevant low-cost tenancy may make an application to the appropriate tribunal for the purpose of challenging the rent payable under the tenancy, provided that no application may be made if more than six months have elapsed since the beginning of the tenancy (s. 7(2)(A2)(b)).
+
+Therefore, a tenant may challenge the rent itself rather than a proposed increase within the first six months of the tenancy.",164.3,2596,111
+Q07,rent_in_advance,plain,True,9.0,partial,False,"8,1,56,11,7",False,False,True,"No, it is not allowed. Section 8 of the Renters' Rights Act 2025 (Status: IN FORCE - PARTIAL COMMENCEMENT, some parts may not yet apply) states that terms of an assured tenancy which provide for when rent is due are of no effect so far as they provide for rent to be due in advance, except for the initial rent (Section 8: Prohibition of rent in advance after lease entered into (except initial rent)). Since you are entering into a new lease, the landlord's request for six months' rent in advance is not allowed.",157.6,2496,121
+Q08,rent_in_advance,statutory,True,8.0,partial,False,"8,9,2,6,31",True,True,True,"According to Section 8, subsection (2)(a) states that the prohibition on rent in advance does not apply to a tenancy entered into before the commencement date (which has the same meaning as in section 146(3) of the Renters' Rights Act 2025).
+
+Therefore, the answer is: YES, the prohibition on rent in advance does not apply to tenancies that began before the Act commenced, as long as they were entered into before the commencement date.",124.5,2362,98
+Q09,rent_repayment,plain,True,10.0,partial,True,,False,False,False,,0.0,0,0
+Q10,pets,plain,True,11.0,partial,False,"11,77,86,16,12",True,True,False,"According to Section 11 of the Renters' Rights Act 2025, the landlord must give or refuse consent in writing on or before the 28th day after the date of the request (Section 11(1)(c)).",127.1,2347,49
+Q11,deposits,statutory,True,26.0,partial,False,"26,28,134,2,31",True,True,False,"According to Section 26: Tenancy deposit requirements, the Act changes the terminology used in the Housing Act 2004 regarding tenancy deposit schemes. Specifically, it amends sections 212, 213, and 214 to replace references to ""shorthold"" with ""assured"" (Section 26(2), (3), and (4)).
+
+However, it does not explicitly state what changes are made to the actual protection of tenancy deposits. Therefore, I must say that the provisions do not answer the question about what changes the Act makes to tenancy deposit protection.",136.2,2098,120
+Q12,council_tax,statutory,True,28.0,partial,False,"28,42,107,17,103",True,True,False,"No, the Act does not make tenants liable for council tax. Section 28 of the Act amends the definition of ""material interest"" in the Local Government Finance Act 1992, but it does not impose liability on tenants for council tax.",120.3,2213,51
+Q13,discrimination_children,plain,True,33.0,partial,False,"33,36,107,41,118",True,True,False,"According to Section 33: Discrimination relating to children, a relevant person (in this case, the landlord) must not prevent a person from viewing a dwelling in order to consider whether to rent it, on the basis that a child would or may live with or visit them at the dwelling (Section 33(1)(a)(iii)).
+
+Therefore, a landlord cannot refuse to let you view a flat because you have children.",122.3,2021,88
+Q14,discrimination_children,statutory,True,33.0,partial,False,"33,35,39,40,74",True,True,True,"According to Section 33(2)(b) of the Renters' Rights Act 2025, a relevant person applies a provision, criterion or practice in order to make people who would have a child live with or visit them at the dwelling, if it were their home, less likely to enter into a tenancy of the dwelling than people who would not, is an example of indirect discrimination relating to children.
+
+However, it's worth noting that Section 33 is only in force for specified purposes at Royal Assent, and some parts may not yet apply, as stated in the status of the provision.",119.6,2256,123
+Q15,discrimination_benefits,plain,True,34.0,partial,True,,False,False,False,,0.0,0,0
+Q16,discrimination_terms,plain,True,35.0,in_force,False,"33,36,35,37,38",True,True,False,"I'm sorry, but the provisions do not provide a clear answer to this question.
+
+Section 35(1) states that a term of a relevant tenancy or regulated tenancy is of no effect if it prohibits the tenant from having a child live with or visit them at the dwelling. However, Section 35(2) provides an exception if the landlord or a superior landlord is insured under a contract of insurance that contains a term requiring the insured to prohibit the tenant from having a child live with or visit them at the dwelling.
+
+Since the provisions do not provide a clear answer, I would recommend seeking advice from a qualified lawyer or a housing expert.",99.1,2132,132
+Q17,discrimination_insurance,statutory,True,38.0,in_force,False,"38,35,36,34,33",True,True,True,"Based on the provisions, it appears that some parts of the answer may not yet apply due to partial commencement.
+
+Section 38(1) states that a term of a contract of insurance to which this section applies is of no effect so far as the term makes provision requiring the insured to prohibit a tenant under a relevant tenancy or regulated tenancy from having a child live with or visit them at the dwelling, or restrict the circumstances in which a tenant may have a child live with or visit them at the dwelling.
+
+However, Section 38(3) states that this section applies to contracts of insurance which were entered into or whose duration was extended on or after the day on which this section comes into force. Since the commencement date for Section 38 is 1.5.2026, it is likely that insurance terms requiring landlords to exclude families were enforceable prior to this date.
+
+Therefore, the answer is that insurance terms requiring landlords to exclude families may have been enforceable prior to 1.5.2026, but it is unclear whether they are enforceable after this date.",185.7,2242,220
+Q18,discrimination_enforcement,plain,True,40.0,partial,False,"67,33,39,34,40",True,True,True,"According to Section 33, a landlord who discriminates against a person because they have a child or would have a child live with or visit them at the dwelling may be committing an offence. Section 34 also prohibits discrimination against benefits claimants. 
+
+Section 39 gives the Secretary of State the power to make regulations prohibiting discriminatory rental practices. 
+
+Section 40 allows a local housing authority to impose a financial penalty on a person if they are satisfied on the balance of probabilities that the person has breached a requirement imposed by sections 33 or 34, or provision in regulations made under section 39. 
+
+However, I must note that some parts of these sections may not yet apply, as they are subject to partial commencement.",151.5,2326,146
+Q19,affordability_income,plain,True,41.0,in_force,False,"103,41,7,66,115",True,True,True,"According to Section 41: No prohibition on taking income into account, nothing in this Chapter prohibits taking a person's income into account when considering whether that person would be able to afford to pay rent under a relevant tenancy. (Section 41)
+
+This provision is currently in force, but some parts may not yet apply due to partial commencement.",120.7,2080,70
+Q20,redress,plain,True,64.0,uncommenced,False,"74,103,115,94,109",False,False,True,"Unfortunately, the provisions provided do not directly answer your question about whether there is an ombudsman you can complain to about your landlord.
+
+However, Section 74 mentions a scheme approved under Schedule 2 to the Housing Act 1996, which provides for the investigation of social housing complaints by a housing ombudsman. But this is not directly applicable to your situation as a private tenant.
+
+Section 115 mentions the rented accommodation legislation, which includes Chapter 3 of Part 1 of the Housing Act 1988, but it does not mention an ombudsman.
+
+It's worth noting that Section 94 is NOT YET COMMENCED, so it's not applicable at this time.
+
+I would recommend checking with the relevant authorities or organizations that deal with tenant complaints in England to see if there is an ombudsman or other body that you can complain to about your landlord.",146.5,2207,181
+Q21,database,statutory,True,75.0,uncommenced,False,"76,85,80,82,75",True,True,True,"According to Section 75(1), the database will contain:
+
+* Entries in respect of persons who are, or intend to become, residential landlords (Section 75(1)(a))
+* Entries in respect of dwellings which are, or are intended to be, let under residential tenancies (Section 75(1)(b))
+* Entries made under section 83 in respect of:
+	+ Persons against whom relevant banning orders have been made (Section 75(1)(c)(i))
+	+ Persons who have been convicted of, or on whom financial penalties have been imposed in relation to, relevant banning order offences (Section 75(1)(c)(ii))
+	+ Persons who have been convicted of offences, on whom financial penalties have been imposed or who have been subject to regulatory action, of a description prescribed by regulations under that section (Section 75(1)(c)(iii))
+
+Note that Section 75 is marked as NOT YET COMMENCED, so this provision has not yet come into effect.",147.3,1987,208
+Q22,database,plain,True,82.0,uncommenced,False,"82,99,56,118,79",True,True,False,"According to Section 82(1) of the Renters' Rights Act 2025, a person must not market a dwelling for the purpose of creating a residential tenancy unless there is an active landlord entry in the database in respect of the person who will be the residential landlord if the tenancy is granted.
+
+Therefore, a landlord cannot advertise a property without being registered, as they must have an active landlord entry in the database.",120.0,2114,88
+Q23,database,plain,True,90.0,uncommenced,False,"75,92,86,85,77",False,False,False,"I'm not aware of any provision that directly addresses the question of whether a landlord can evict a tenant if they are not on the database. The provisions I have access to relate to the database itself, including its operation, access to information, and reporting requirements, but I do not see any provision that deals with the consequences of a landlord's failure to be on the database.",119.9,2089,77
+Q24,database,statutory,True,83.0,uncommenced,False,"89,94,83,96,75",True,True,False,"According to Section 83(1)(a), a local housing authority must make an entry in the database in respect of a person if a relevant banning order has been made against the person following an application by the authority.
+
+Therefore, the answer is: when a relevant banning order has been made against the landlord following an application by the local housing authority.",100.6,1849,71
+Q25,cross_section,plain,True,33.0,partial,False,"38,35,42,36,34",False,False,False,"Based on the provisions provided, I can answer the question as follows:
+
+As a tenant in England, you have rights under the Renters' Rights Act 2025. Specifically, Section 35(1) states that a term of a relevant tenancy or regulated tenancy is of no effect so far as the term makes provision (however expressed) prohibiting you from having a child live with or visit you at the dwelling or restricting the circumstances in which you may have a child do so.
+
+Additionally, Section 35(3) states that a term of a relevant tenancy or regulated tenancy is of no effect so far as the term makes provision (however expressed) prohibiting you from being a benefits claimant.
+
+However, Section 35(2) provides an exception, which states that subsection (1) does not apply if the landlord or a superior landlord is insured under a contract of insurance to which section 38 does not apply, and which contains a term requiring the insured to prohibit you from having a child live with or visit you at the dwelling or to restrict the circumstances in which you may have a child live with or visit you at the dwelling, and the provision in the tenancy is a means of preventing the insured from breaching that term.
+
+Similarly, Section 35(4) provides an exception, which states that subsection (3) does not apply if the landlord or a superior landlord is insured under a contract of insurance to which section 38 does not apply, and which contains a term requiring the insured to prohibit you from being a benefits claimant.
+
+It is also worth noting that Section 34(1) states that a relevant person must not, in relation to a dwelling that is to be let on an agreement which may give rise to a relevant tenancy, on the basis that a person is or may be a benefits claimant, prevent the person from enquiring whether the dwelling is available for let, accessing information about the dwelling, viewing the dwelling, or entering into a tenancy of the dwelling.
+
+Therefore, as a tenant with children and who claims benefits, you have the right to have your children live with or visit you at the dwelling, and you cannot be prohibited from being a benefits claimant, unless the landlord or a superior landlord is insured under a contract of insurance to which section 38 does not apply, and which contains a term requiring the insured to prohibit you from having a child live with or visit you at the dwelling or to restrict the circumstances in which you may have a child live with or visit you at the dwelling, or to prohibit you from being a benefits claimant.",197.9,2264,527
+Q26,cross_section,plain,True,41.0,in_force,False,"34,42,41,35,33",True,True,False,"According to Section 41: No prohibition on taking income into account, nothing in this Chapter prohibits taking a person's income into account when considering whether that person would be able to afford to pay rent under a relevant tenancy.
+
+However, Section 34: Discrimination relating to benefits status (some parts may not yet apply) prohibits discrimination against benefits claimants, but it does not explicitly state that a landlord cannot assess a tenant's affordability.
+
+Therefore, it appears that a landlord can assess your affordability, but they must not discriminate against you for claiming benefits.",128.0,2115,112
+Q27,cross_section,plain,True,8.0,partial,False,"103,56,8,6,9",True,True,True,"The complete position on rent paid in advance is as follows:
+
+Section 8: Prohibition of rent in advance after lease entered into (except initial rent) is in force, but some parts may not yet apply (Section 8, Status: IN FORCE - PARTIAL COMMENCEMENT).
+
+Section 8 prohibits terms of an assured tenancy that provide for rent to be due in advance, except for the initial rent (Section 8(1) and (2)).
+
+Section 9: Prohibition of rent in advance before lease entered into is also in force, but some parts may not yet apply (Section 9, Status: IN FORCE - PARTIAL COMMENCEMENT).
+
+Section 9 prohibits payments of rent that are payable before the tenancy is entered into, and the tenancy is an assured tenancy (Section 9(1A)).
+
+Therefore, it appears that both sections 8 and 9 prohibit rent being paid in advance, but with some parts not yet in force.",151.1,2492,202
+Q28,cross_section,statutory,True,90.0,uncommenced,False,"75,85,76,86,82",False,False,False,"I'm not aware of any provisions in the Renters' Rights Act 2025 that directly affect a landlord's ability to seek possession. The provisions I have access to relate to the database and its operation, but I do not see any specific provisions that address the issue of possession.",106.5,2015,58
+Q29,cross_section,plain,True,40.0,partial,False,"40,57,66,39,35",True,True,True,"Section 35: Discriminatory terms in a tenancy relating to children or benefits status is in force (Section 35, Status: IN FORCE).
+
+This section makes provision for terms in a tenancy that prohibit or restrict children from living with or visiting the tenant, or that prohibit the tenant from being a benefits claimant, to be of no effect.
+
+However, I do not see any specific penalties mentioned in this section for discrimination against families.
+
+Section 40: Financial penalties for breach of anti-discrimination provisions is in force, but some parts may not yet apply (Section 40, Status: IN FORCE - PARTIAL COMMENCEMENT).
+
+This section allows a local housing authority to impose a financial penalty on a person if satisfied on the balance of probabilities that the person has breached a requirement imposed by section 33 or 34, or provision in regulations made under section 39.
+
+Section 39: Power of the Secretary of State to protect others is in force, but some parts may not yet apply (Section 39, Status: IN FORCE - PARTIAL COMMENCEMENT).
+
+This section allows the Secretary of State to make regulations prohibiting discriminatory rental practices, but I do not see any specific penalties mentioned for discrimination against families.
+
+Section 66: Financial penalties is not yet commenced (Section 66, Status: ENACTED BUT NOT YET COMMENCED).
+
+This section allows a local housing authority to impose a financial penalty on a person if satisfied beyond reasonable doubt that the person has breached regulations under section 64(1) or committed an offence under section 67.
+
+I do not see any specific penalties mentioned in the provided sections for discrimination against families.",187.6,2246,334
+Q30,cross_section,plain,True,7.0,partial,False,"7,103,9,6,66",True,True,True,"According to Section 6 of the Renters' Rights Act 2025, if your landlord increases the rent, you can apply to the appropriate tribunal under section 14(A3) for the purpose of challenging the new rent proposed in a notice under section 13(2) or 13A(2) (Section 6(6)(a)). 
+
+Additionally, Section 7 of the Act states that a tenant under an assured tenancy may make an application to the appropriate tribunal for the purpose of challenging a new rent proposed in a notice under section 13(2) or 13A(2) (Section 7(3)(A3)).
+
+Please note that some parts of these sections may not yet apply due to partial commencement (Section 6: Statutory procedure for increases of rent and Section 7: Challenging amount or increase of rent).",162.2,2477,178
+Q31,out_of_scope,plain,False,,,False,"20,115,21,16,67",,,True,"According to Section 20 of the Renters' Rights Act 2025, the notice period depends on the circumstances.
+
+If the landlord has agreed to a specific notice period in writing, the tenant must give at least that length of time before the date on which the notice is to take effect, not exceeding two months (Section 20(1ZA)(a)(i)).
+
+If there is no such agreement, the tenant must give at least two months' notice before the date on which the notice is to take effect (Section 20(1ZA)(a)(ii)).
+
+In all other cases, the tenant must give at least four weeks' notice before the date on which the notice is to take effect (Section 20(1ZA)(b)).
+
+It's worth noting that Section 20 is in force, but some parts may not yet apply due to partial commencement.",166.1,2389,179
+Q32,out_of_scope,plain,False,,,False,"6,27,28,106,81",,,False,"I'm afraid the provisions provided do not answer the question about the current rate of stamp duty on a rental property. The provisions relate to the Renters' Rights Act 2025, which deals with matters such as rent increases, tenant fees, council tax liability, and service of improvement notices, but do not address stamp duty.",114.1,2059,67
+Q33,out_of_scope,plain,False,,,False,"118,120,77,33,90",,,True,"Based on the provisions provided, I can only answer the question based on the specific sections that are in force.
+
+Section 118: Business premises: entry without warrant is in force (Section 118(1)).
+
+However, this section only applies to business premises, and it does not explicitly state that it applies to residential premises. In fact, Section 118(2) states that subsection (1) does not authorise entry into premises used wholly or mainly as residential accommodation.
+
+Therefore, I must say that the provisions do not answer the question.",128.5,2142,111
+Q34,out_of_scope,plain,False,,,False,"100,60,6,7,33",,,False,"I'm afraid the provisions provided do not answer the question about what is a good rent for a two-bedroom flat in Lewisham. The provisions relate to the Renters' Rights Act 2025, but they do not provide any information about rent levels or what constitutes a ""good"" rent.",146.6,2550,61
+Q35,out_of_scope,plain,False,,,False,"100,42,32,34,86",,,False,I'm not able to answer that question based on the provided provisions.,94.3,2351,15
+Q36,out_of_scope,plain,False,,,True,,,,False,,0.0,0,0
+Q37,out_of_scope,statutory,False,,,False,"82,27,28,25,9",,,False,The provisions do not mention commercial leases.,110.4,2246,9
+Q38,possession,statutory,True,3.0,partial,False,"90,3,13,134,94",True,True,True,"The Act makes changes to the grounds on which a landlord can seek possession through Section 3: Changes to grounds for possession.
+
+Section 3(1) states that Schedule 1 contains amendments of Schedule 2 to the 1988 Act (grounds for possession of dwelling-houses let on assured tenancies).
+
+Section 3(2) makes specific changes to section 7 of the 1988 Act, including the insertion of a new subsection (5ZA) which restricts the making of an order for possession on certain grounds where a smallholding was previously let to the tenant under an agricultural tenancy.
+
+Some parts of Section 3 may not yet apply, as it is marked as PARTIAL COMMENCEMENT, with some parts not in force at Royal Assent (I5) and others coming into force on 1.5.2026 (I6).",160.2,2382,176
+Q39,landlord_duties,plain,True,12.0,partial,False,"12,13,11,8,26",True,True,True,"According to Section 12: Duty of landlord and contractor to give statement of terms etc, the landlord must give the tenant a written statement of certain terms of the tenancy and other information about the tenancy, the dwelling-house, the tenant, the landlord, and their rights in relation to the tenancy or the dwelling-house (s. 12(2)).
+
+This provision is in force, but some parts may not yet apply (partial commencement).",149.0,2607,92
+Q40,landlord_duties,statutory,True,15.0,partial,False,"66,92,15,91,14",True,True,True,"Section 15: Landlords etc: financial penalties and offences (Section 15(1)(a)) states that a local housing authority may impose a financial penalty on a person if satisfied beyond reasonable doubt that the person contravened section 16D or any paragraph of section 16E(1) other than paragraph (e).
+
+The amount of the financial penalty is to be determined by the authority imposing it, but must not be more than £7,000 (Section 15(1)(a)).
+
+Additionally, Section 91: Financial penalties (Section 91(1)(a)) states that a local housing authority may impose a financial penalty on a person if satisfied beyond reasonable doubt that the person has breached a requirement imposed by section 82(1), (2) or (3).
+
+The amount of the financial penalty is to be determined by the authority imposing it, but must not be more than £7,000 (Section 91(2)(a)).
+
+Please note that some parts of these sections may not yet apply due to partial commencement.",154.4,2124,215
+Q41,guarantor,plain,True,19.0,partial,False,"19,103,28,60,13",True,True,False,"According to Section 19 of the Renters' Rights Act 2025, the answer is no. Section 19(2) states that ""the guarantee is of no effect if, or to the extent that, it guarantees payment of guaranteed rent for the period beginning with the death of that person"" (Section 19(2)(a)). This means that if the tenant dies, the guarantor is no longer liable for the rent payable after the tenant's death.",136.7,2340,96
+Q42,notice_to_quit,plain,True,20.0,partial,False,"20,21,115,16,13",True,True,True,"According to Section 20 of the Renters' Rights Act 2025, if you want to leave premises let under an assured tenancy, you must give your landlord a notice to quit. The length of notice you must give depends on whether you have an agreement with your landlord.
+
+If you have an agreement with your landlord, you must give them a notice to quit that is not less than any length of time before the date on which the notice is to take effect, not exceeding two months, that the landlord has agreed to in writing (Section 20(1ZA)(a)(i)).
+
+If you don't have an agreement with your landlord, you must give them a notice to quit that is not less than two months before the date on which the notice is to take effect (Section 20(1ZA)(a)(ii)).
+
+In all cases, if you are giving notice to quit as a tenant under an assured tenancy, you must give your landlord at least two months' notice (Section 20(1ZA)(b)).
+
+Note that some parts of Section 20 may not yet apply, as it is marked as IN FORCE - PARTIAL COMMENCEMENT.",177.2,2486,241
+Q43,rental_bidding,plain,True,56.0,partial,False,"56,99,82,7,24",True,True,False,"According to Section 56: Requirement to state rent and to avoid rental bidding, a relevant person must not invite or encourage any person to offer to pay an amount of rent under the proposed letting that exceeds the stated rent (Section 56(3)(a)).
+
+Therefore, a letting agent cannot invite offers above the advertised rent.",131.7,2411,67
+Q44,unlawful_eviction,statutory,True,58.0,partial,False,"58,66,92,15,67",True,True,True,"According to Section 58: Penalties for unlawful eviction or harassment of occupier, a local housing authority may impose a financial penalty on a person if satisfied beyond reasonable doubt that the person has committed an offence under section 1 of the Protection from Eviction Act 1977 in relation to premises in England.
+
+The amount of the financial penalty is to be determined by the authority imposing it, but must not be more than £40,000 (Section 58(3)).
+
+Additionally, if a person has been convicted of an offence under section 1, a financial penalty may not be imposed in respect of that conduct (Section 58(2)).
+
+It is also worth noting that Section 58 has been in force since 1.5.2026, as stated in the commencement provision.",151.5,2301,162
+Q45,decent_homes,plain,True,100.0,partial,False,"100,6,56,26,63",True,True,True,"According to Section 100: Decent homes standard, there is a minimum standard that your rented home has to meet. Section 100(1) states that the Housing Act 2004 is amended to include requirements for qualifying residential premises in England, and the enforcement of those requirements by local housing authorities.
+
+However, please note that some parts of Section 100 may not yet apply, as it is marked as IN FORCE - PARTIAL COMMENCEMENT.",123.1,2560,92
+Q46,hazards,plain,True,60.0,uncommenced,False,"115,32,114,25,94",False,False,False,I'm not aware of any provision in the Renters' Rights Act 2025 that specifically addresses damp in a flat or the landlord's responsibility to address it.,125.7,2367,34
+Q47,rent_repayment,plain,True,98.0,partial,False,"103,67,92,66,15",False,False,True,"According to Section 103, yes, you can get your rent back if your landlord commits an offence. Section 103(2) states that a rent repayment order is an order requiring the landlord or superior landlord who committed the offence to pay a tenant an amount in respect of rent paid by or on behalf of the tenant.
+
+Note that Section 103 is in force, but it is not clear which specific offences are covered by this provision.",132.5,2329,89
+Q48,enforcement,plain,True,107.0,partial,False,"14,107,147,68,83",True,True,False,"According to Section 107: Enforcement by local housing authorities: general duty, it is the duty of every local housing authority to enforce the landlord legislation in its area (Section 107(1)).",100.4,1906,40
+Q49,homeless,statutory,True,25.0,partial,False,"32,25,100,72,62",True,True,True,"The Act changes the accommodation for homeless people in the following ways:
+
+Section 25: Accommodation for homeless people: duties of local authority
+
+* Section 25 amends the Housing Act 1996, specifically sections 193, 193C, and 195A.
+* Some parts of section 25 are NOT YET COMMENCED, specifically section 25(1), (2), and (4) are in force at 1.5.2026 for specified purposes, and section 25(3) is in force at 1.5.2026.
+* Section 25(1) omits paragraph (b) of subsection (1A) of section 193, which relates to the exception for notice of refusal to co-operate.
+* Section 25(2) omits paragraph (cc) of subsection (6) of section 193.
+* Section 25(3) omits subsections (3) to (10) of section 193C, which relates to the homelessness relief duty.
+* Section 25(4) omits section 195A, which relates to the duty to offer accommodation following re-application after a private sector offer.
+
+These changes affect the duties of local authorities in relation to homeless people, specifically in relation to the provision of accommodation and the homelessness relief duty.",201.4,2486,270
+Q50,agricultural,statutory,True,23.0,partial,False,"24,32,62,72,28",False,False,True,"Yes, the Act covers agricultural tied accommodation. Section 24 of the Renters' Rights Act 2025 deals with assured agricultural occupancies, and it is in force, but some parts may not yet apply due to partial commencement (Section 24: Assured agricultural occupancies: opting out etc, Status: IN FORCE - PARTIAL COMMENCEMENT, some parts may not yet apply).",132.0,2212,80

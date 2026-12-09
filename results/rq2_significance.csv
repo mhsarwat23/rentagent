@@ -1,0 +1,7 @@
+measure,test,multi,single,p
+completed,McNemar exact,40.0,25.0,6.103515625e-05
+affordability_correct,McNemar exact,40.0,8.0,4.656612873077393e-10
+bedroom_violation,McNemar exact,0.0,3.0,0.25
+latency_s,Wilcoxon signed-rank,70.6,468.6,1.8189894035458565e-12
+prompt_tokens,Wilcoxon signed-rank,2435.8,12226.9,9.228998296663553e-07
+output_tokens,Wilcoxon signed-rank,190.7,571.2,9.22639054885171e-07

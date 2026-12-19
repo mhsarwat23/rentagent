@@ -1,0 +1,13 @@
+,multi_agent,single_agent
+n,40,40
+completed,40,31
+completion_rate,1.0,0.775
+affordability_correct,40,13
+affordability_rate,1.0,0.41935483870967744
+bedroom_violations,0,3
+malformed_calls,0.0,11.0
+latency_mean,64.586,509.81
+latency_sd,41.437,123.88
+model_calls,0.0,9.475
+prompt_tokens,2386.4,16161.375
+output_tokens,182.075,756.15

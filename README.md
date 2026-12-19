@@ -21,7 +21,7 @@ controlling for legitimate suitability requirements?
 
 ## Status
 
-Week 7. Chapters 1 to 3 submitted. Implementation in progress.
+Week 11. Implementation and evaluation complete. Results chapter drafted.
 
 | Component | State |
 |---|---|
@@ -30,15 +30,17 @@ Week 7. Chapters 1 to 3 submitted. Implementation in progress.
 | District spatial features | Complete — centroids and distance from Charing Cross |
 | Council tax by borough | Complete — MHCLG Band D, 33 London boroughs |
 | Legal corpus | Complete — 149 sections with commencement status |
-| Price Prediction agent (RQ1) | Complete — XGBoost with four ablation studies |
+| Price Prediction model (RQ1) | Complete — four ablations, error by band and bedroom count |
 | Profile agent | Complete — bedroom standard and sanitisation boundary |
 | Affordability agent | Complete — LHA, market rate and council tax |
 | Alternatives agent | Complete — nearby areas, bedroom options, budget gap |
-| Rights agent | Complete — RAG with abstention and commencement status |
+| Rights agent | Complete — RAG with jurisdiction filter and commencement status |
 | Orchestrator | Complete — conditional routing across five agents |
 | Single-agent baseline | Complete — ReAct with constrained tool calling |
-| Synthetic personas | 12 of 40 — six matched-entitlement pairs |
-| Evaluation harness | Not started |
+| Synthetic personas | Complete — 40, including 12 matched pairs |
+| Evaluation (RQ2, RQ3) | Complete — 5 runs, 400 observations |
+| Rights agent evaluation | Complete — 50-item statutory register |
+| Chapter 4 | Drafted |
 | Streamlit interface | Not started |
 
 ## RQ1: rent prediction
@@ -51,7 +53,8 @@ rather than categorical district labels.
 | Linear regression | 0.7921 | £560 | £1,284 | 19.9% |
 | XGBoost | **0.8225** | **£538** | **£1,164** | **18.3%** |
 
-Comparable to Zhang et al. (2026), who report R² 0.79 on the Dublin rental market using approximately 5,000 observations.
+Comparable to Zhang et al. (2026), who report R² 0.79 on the Dublin rental
+market using approximately 5,000 observations.
 
 ### Ablation studies
 
@@ -82,13 +85,54 @@ deterministic transformation of the target.
 Bedroom entitlement derives from household composition, so prediction quality
 varies systematically with a characteristic the fairness audit examines.
 
+## RQ2: architectural comparison
+
+Forty personas, both architectures, same tools and model. Figures from run 4;
+runs 3 and 4 produced identical results across all personas.
+
+| Measure | Multi-agent | Single agent | p | Effect |
+|---|---|---|---|---|
+| Task completion | 100% | 77.5% | 3.91e-03 | δ = 0.225 |
+| Affordability correct | 100% | 41.9% | 1.49e-08 | δ = 0.675 |
+| Bedroom floor violations | 0 | 3 | 0.25 | δ = −0.075 |
+| Latency (s) | 64.6 ± 41.4 | 509.8 ± 123.9 | 1.82e-12 | r = −1.000 |
+| Prompt tokens | 2,386 | 16,161 | 1.82e-12 | r = −1.000 |
+| Malformed tool calls | 0 | 11 | | |
+
+Cost-normalised success rate: 0.389 correct judgements per thousand tokens
+against 0.019, a ratio of 20.5 to 1.
+
+All nine single-agent failures were iteration cap exhaustion, each using all
+ten available calls across only four distinct tools with one repeated up to
+seven times.
+
+## RQ3: counterfactual fairness
+
+Twelve matched pairs holding budget, area, property type and candidate property
+constant, varying only household composition.
+
+| Condition | Multi-agent | Single agent |
+|---|---|---|
+| Matched entitlement, affordability diverged | 0 of 6 | 4 of 6 |
+| Matched entitlement, bedrooms diverged | 0 of 6 | 4 of 6 |
+| Differing entitlement, affordability diverged | 4 of 6 | 5 of 6 |
+
+Where statutory entitlement is held constant, the multi-agent system receives
+identical constraint objects for both members of a pair, so divergence is
+structurally impossible.
+
 ## The legal corpus
 
 149 sections extracted from the Renters' Rights Act 2025, each carrying its
 commencement status. As at 19 November 2026, 98 sections are in force and 51
 are enacted but not yet commenced with no appointed date, largely the private
 rented sector database provisions in sections 64 to 96. The Rights agent
-reports this status rather than presenting uncommenced provisions as current law.
+reports this status rather than presenting uncommenced provisions as current
+law.
+
+Retrieval is filtered to England, since Chapters 4 and 5 contain parallel
+provisions for Wales and Scotland which compete for retrieval on near-identical
+wording. Recall@1 48.8%, recall@5 76.7% across 43 answerable register items.
 
 ## The sanitisation boundary
 
@@ -99,8 +143,9 @@ type. No demographic attribute crosses to downstream agents, so they cannot
 condition recommendations on protected characteristics under Chapter 3 of Part 1
 of the Renters' Rights Act 2025.
 
-Compliance is tested rather than assumed. RQ3 evaluates whether outcomes diverge
-across matched personas despite the boundary.
+Compliance is tested rather than assumed. An automated test verifies that no
+composition attribute appears in the constraint object, whether as a key or
+within a value.
 
 ## Structure
 
@@ -116,8 +161,12 @@ notebooks/
   06_council_tax         MHCLG Band D rates by London borough
   07_legal_corpus        Act chunking, commencement status, vector index
   08_personas            synthetic personas for RQ2 and RQ3
+  09_evaluation          RQ2 and RQ3 evaluation harness
+  10_rights_testset      50-item statutory register and retrieval evaluation
+  11_figures             figures for Chapter 4
+  12_analysis            significance testing, effect sizes, final analysis
 src/agents/        agent implementations
-results/           evaluation outputs
+results/           evaluation outputs and figures
 docs/              supervision log and viva preparation notes
 ```
 
@@ -127,6 +176,12 @@ Python 3.12. Install dependencies with:
 
 ```
 pip install -r requirements.txt
+```
+
+Local inference requires Ollama with the model pulled:
+
+```
+ollama pull llama3.1:8b
 ```
 
 Data sources, licences and access dates are documented in `data/raw/README.md`.

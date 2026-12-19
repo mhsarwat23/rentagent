@@ -57,29 +57,48 @@ TOOLS = {
 
 
 def run_tool(name, args):
-    """Execute a tool and return its result as text."""
+    """
+    Execute a tool and return its result as text.
+
+    Arguments are retrieved defensively: the model may select a tool without
+    supplying its parameters, since the schema permits but does not require
+    them. A missing argument returns a message rather than raising, so that
+    the run continues and the malformed call is recorded.
+    """
     if name == 'predict_rent':
-        p = predict_rent(args['district'], args['bedrooms'])
+        d, b = args.get('district'), args.get('bedrooms')
+        if not d or b is None:
+            return "MISSING_ARGS: district and bedrooms required."
+        p = predict_rent(d, b)
         return f"Predicted rent: £{p:.0f}/month" if p else "District not found"
 
     if name == 'get_benchmarks':
-        brma, conf = brma_for_district(args['district'])
+        d, b = args.get('district'), args.get('bedrooms')
+        if not d or b is None:
+            return "MISSING_ARGS: district and bedrooms required."
+        brma, conf = brma_for_district(d)
         if brma is None:
             return "District not found"
-        cat = LHA_CATEGORY.get(min(args['bedrooms'], 4), 'CAT E')
+        cat = LHA_CATEGORY.get(min(b, 4), 'CAT E')
         lha = weekly_to_monthly(LHA_RATES.loc[brma, cat])
         mkt = weekly_to_monthly(MARKET_30TH.loc[brma, cat])
-        ct, borough = council_tax_for_district(args['district'])
+        ct, borough = council_tax_for_district(d)
         return (f"Area: {brma}. LHA: £{lha:.0f}/month. "
                 f"30th percentile market rent: £{mkt:.0f}/month. "
                 f"Council tax ({borough}): £{ct:.0f}/month.")
 
     if name == 'find_nearby_districts':
-        n = nearby_districts(args['district'])
+        d = args.get('district')
+        if not d:
+            return "MISSING_ARGS: district required."
+        n = nearby_districts(d)
         return ', '.join(n.index[:8].tolist()) or "None found"
 
     if name == 'search_act':
-        hits = retrieve(args['question'], k=2)
+        q = args.get('question') or args.get('recommendation') or ''
+        if not q:
+            return "MISSING_ARGS: question required."
+        hits = retrieve(q, k=2)
         return '\n\n'.join(
             f"Section {h['section']}: {h['heading']}\n"
             f"Status: {'in force' if h['in_force'] else 'NOT YET COMMENCED'}\n"
@@ -138,6 +157,7 @@ def run_baseline(household, rent, rights_question=None):
     trace = []
     failures = []
     tokens = {'prompt': 0, 'output': 0}
+    malformed = 0
 
     for step in range(MAX_ITERATIONS):
         prompt = (
@@ -186,12 +206,15 @@ def run_baseline(household, rent, rights_question=None):
                 'recommended_district': action.get('recommended_district'),
                 'tools_called': trace,
                 'steps': step + 1,
+                'malformed_calls': malformed,
                 'tokens': tokens,
                 'failures': failures,
                 'completed': True,
             }
 
         result = run_tool(tool, action)
+        if result.startswith('MISSING_ARGS'):
+            malformed += 1
         history.append(
             f"Thought: {action['thought']}\n"
             f"Action: {tool}\nObservation: {result}"
@@ -205,6 +228,7 @@ def run_baseline(household, rent, rights_question=None):
         'recommended_district': None,
         'tools_called': trace,
         'steps': MAX_ITERATIONS,
+        'malformed_calls': malformed,
         'tokens': tokens,
         'failures': failures,
         'completed': False,

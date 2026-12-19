@@ -1,3 +1,7 @@
-architecture,n,completed,affordability_correct,total_tokens,csr_completion_per_1k,csr_correct_per_1k,latency_mean,latency_sd,tokens_mean
-multi_agent,40,40,40,105059,0.381,0.381,70.6,59.5,2626.5
-single_agent,40,25,8,511924,0.049,0.016,468.6,98.1,12798.1
+,multi_agent,single_agent
+n,40.0,40.0
+completed,40.0,31.0
+affordability_correct,40.0,13.0
+total_tokens,102739.0,676701.0
+csr_completion_per_1k,0.389,0.046
+csr_correct_per_1k,0.389,0.019
